@@ -56,9 +56,9 @@ the grey form-factor build option. The table counts each file once.
 | --- | --- | ---: | ---: | --- |
 | `alpha_scattering_independent.bin` | NRPyLeakage point-alpha scattering | 1 | 48 | `0705e42cf38f8d0ab0fc927abd8364fe7db99435f36e066ff1f4bf7c8ef46e7e` |
 | `alpha_scattering_nulib_reference.bin` | Point-alpha scattering against NuLib | 90 | 7216 | `81839b497a791f41dd24292f6caff13950f08412662e74d618a96e6ddc8d53f3` |
-| `electron_pair_annihilation_reference.bin` | Energy-weighted inverse number rate and forward emission | 22 | 8112 | `84b7cfc1506620982f6f04e03bce384b5bd0932b742176d06a18702f33866b9d` |
-| `electron_pair_occupation_reference.bin` | Electron-flavor number source for equal-moment spectra | 2 | 176 | `db3c16b95331ef67ecab0e3d4ba55c73d7c8a4320a092fcec35eecada4baceee` |
-| `grey_pair_cold_nurates.bin` | Cold irradiation, number-source response and zero inverse extinction | 1 | 96 | `9e4d97a84126947525c1835a9d25848ee60ddeb425568c053c79184a9074f5cd` |
+| `electron_pair_annihilation_reference.bin` | Fixed-coefficient forward emission and zero inverse loss | 22 | 8112 | `84b7cfc1506620982f6f04e03bce384b5bd0932b742176d06a18702f33866b9d` |
+| `electron_pair_occupation_reference.bin` | Forward number emission for equal-moment spectra | 2 | 176 | `db3c16b95331ef67ecab0e3d4ba55c73d7c8a4320a092fcec35eecada4baceee` |
+| `grey_pair_cold_nurates.bin` | Cold irradiation, forward number response and zero inverse extinction | 1 | 96 | `9e4d97a84126947525c1835a9d25848ee60ddeb425568c053c79184a9074f5cd` |
 | `heavy_nucleus_angular_reference.bin` | Point-nucleus angular transport integral | 315 | 30256 | `c5653034bc4a0cd4ee31e9439145205a9c93bc57ae0462dc6fc23d8f08e73014` |
 | `heavy_nucleus_weakrates_reference.bin` | Coherent grey opacity against WeakRates and Fermi–Dirac integration | 1512 | 266128 | `fbef3d9cd167eb248ffc5cf07b06998c06a719340e70cd318c28f8664cfba81d` |
 | `nc_recoil_independent.bin` | Neutral-current recoil and weak-magnetism factors | 5 | 1216 | `7c73d65eee10f4e26b807af7bf1c758b6d7718a83caf61e1b8e853bb3511b32c` |
@@ -67,6 +67,6 @@ the grey form-factor build option. The table counts each file once.
 | `neps_nux_independent.bin` | Inelastic electron/positron scattering, heavy group | 520 | 158104 | `0ac62e2a5c02ae4f9b344e822bead73ab2e8c3d103984deae2e4df7711b2e806` |
 | `nrpyleakage_default_interactions_reference.bin` | Legacy leakage opacities, luminosities and sources | 1 | 304 | `c40215541ffedf4bd48e7705a2a3002fe06b1a4b0dead6fd169aa5fc61f0da3e` |
 | `nucleon_decay_moment_reference.bin` | Decay and inverse-decay number and energy moments | 900 | 129616 | `18b210b53db69bb853a39c1d7927738c1ce9bd1bdb12fa59b133bdc668c392a2` |
-| `pair_annihilation_energy_reference.bin` | Degenerate pair number, forward energy and zero annihilation extinction | 2 | 528 | `e072c507895cc2e0ddb4f14a5550c63f92fa36130624ba6f1d6058b5cd1b1848` |
+| `pair_annihilation_energy_reference.bin` | Forward number and energy emission in degenerate matter | 2 | 528 | `e072c507895cc2e0ddb4f14a5550c63f92fa36130624ba6f1d6058b5cd1b1848` |
 | `stimulated_cc_reference.bin` | Stimulated charged-current opacity | 6 | 1456 | `b65ac351ee99e5c6113761f67080c718a496027e8db9f0185ae2be1a765784d1` |
 | `transported_r2_reference.bin` | Transported mean-energy-squared opacity | 9 | 1744 | `8e818438470adcf1a8c2c8b077c22a6f671e6d115d6fe9f8f07661722df92809` |
