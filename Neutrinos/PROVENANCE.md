@@ -64,8 +64,7 @@ the angular result and archived matched comparison within $32u/(1-32u)$
 with $u=2^{-53}$, and exact-FD grey agreement to $2.05\times10^{-6}$.
 The pinned exact-FD comparison reached 1.8043e-6. A denser 4,312-point review
 sweep reached 2.05433e-6 at degeneracy 1.8359375 for the number weight. The replay tolerance is a sampled interpolation
-criterion. The native WeakRates discrepancy reaches 43.47% on this
-panel and is reported separately.
+criterion. The [cross-code comparison panels](#cross-code-comparison-panels) gives the current coherent-scattering results.
 
 The alpha reference ran the Fortran transport branch of
 `nu_scatter_elastic_alpha_total` from NuLib
@@ -418,3 +417,148 @@ coefficients, geometry and radiation moments. The GRHayL reader
 `unit_test_m1_neutrino_seeded_invariants` retains 159 quantitative
 source comparisons plus nine admissibility and covariance controls.
 See the [M1 transport inventory](../radiation/README.md) for the raw alias.
+
+## Cross-code comparison panels
+
+These supplemental files store the selected current comparison results.
+The compiled standalone runner continues to use its canonical binary
+fixtures. In the binary comparison panels, relative errors use the named reference
+quantity unless the column or description specifies gross normalization.
+
+- **Coherent heavy nuclei.** The clean and feature binary panels reproduce the
+  1,200 paired cases with GRHayL `41095d950950dd43c7ead0d99482954251f3d7aa`
+  and `1959b57267981a44eb28da9b52d99ce96f9fa2b3`, respectively.
+  Their matched nuX WeakRates maxima are 1.80 × 10⁻⁶ and 1.33 × 10⁻¹⁵.
+  The common independent FD quadrature gives 1.80 × 10⁻⁶ and 0.1486%.
+  The endpoint field is 0 for the base and 1 for the perturbed input.
+  Opacities are in cm⁻¹. The separate compiled binary fixture keeps its format.
+- **Neutral-current recoil.** The bicubic direct-recoil working snapshot
+  was compared with NuLib on 1,404 grey-factor evaluations in its matched
+  setup. The largest difference was 0.001092% relative. The fixture records
+  the producer's mean, 95th percentile and maximum as percentages.
+- **Baseline static nucleon blocking.** The fixture contains 93 nonzero
+  targets, with NuLib results on the 18 targets from nine LS220 states.
+  `B_clean` is the ILEAS factor used on public main and the clean branch.
+  `B_susceptibility` is the GRHayL result at `7f9c696d1114e8a45402c31c6d95e8f8582ed20b`.
+  `B_ideal_susceptibility` is direct FD quadrature. The clean and
+  susceptibility implementations differ from NuLib by at most 20.03%
+  and 4.84% across the same LS220 targets. This panel concerns baseline
+  scattering physics and a separate susceptibility implementation.
+- **Shifted capture.** The EOS-scalar comparison is from GRHayL
+  `4b86b666c45e8453e51f3a8fa99db672f0d8eb13`, against bns_nurates
+  `22114c7c45685cf142c3e50ee62e8a1098051b40`. The spectral and grey
+  tables contain 280 evaluations and 168 pairs on seven packets.
+  The grey maximum is 1.074 × 10⁻¹² relative. The separate equal-dispersion
+  panel has 48 grey pairs on 12 controlled states and a maximum
+  of 3.553 × 10⁻¹⁵.
+- **Tabulated electron pairs.** The 549-case fixture records the selected
+  tabulated build and its isotropic NuRates reference. The maximum
+  forward gain difference is 3.787%. Five packed cases have a
+  1.407% maximum forward and 0.348% maximum inverse difference.
+  The separate five-case dilute comparison has a 0.136% maximum
+  forward difference. These closures are separate from the clean branch.
+- **Inverse electron–positron annihilation.** The `GHLPEA01` binary is
+  the two-row reference from TestData
+  `43eebb63dbdc87a84fc22643baae7abb73e598e6:radiation/pair_annihilation_energy_reference.bin`.
+  The fixture records selected results from the standalone API replay in
+  GRHayL `65a8746453c1f8c9382158c79de415b6f53a28ce`. To replay that
+  revision, copy the versioned binary into a temporary fixture directory
+  under the name `pair_annihilation_energy_reference.bin` and use the
+  remaining fixtures from its TestData pin. The clean branch uses the
+  distinct `GHLPEA02` binary at the canonical path.
+- **Thermal pairs and HR98.** The clean-branch thermal table contains
+  matched WeakRates comparisons for 15 matter states, two partner
+  fractions and two moments per process. Its maxima are
+  8.03 × 10⁻⁷ relative for plasmon and 0.912% for bremsstrahlung.
+  The experimental HR98 material comparison at `563855e` covers
+  474 values. The HR98 FD collision API at `6460273` compares 192
+  controls in each of three installed builds against bns_nurates HR98.
+  Each collision error uses the corresponding reference gross gain plus
+  loss. The maximum is 0.2350%.
+
+### Binary comparison formats
+
+Each comparison file begins with the little-endian header `<8sQ`
+(8-byte ASCII magic and unsigned 64-bit record count), followed by that
+number of packed records. In the layouts below, `d` is IEEE binary64,
+`Q` is an unsigned 64-bit integer, `q` is a signed 64-bit integer and
+`Ns` is an `N`-byte ASCII string padded with zeros. Numeric fields are
+little-endian and records have no padding. These supplemental panels
+use their own formats. The standalone replay binaries and their
+readers use the formats listed in the main fixture table.
+
+| File stem before `_comparison.bin` | Magic | Records | Record layout |
+| --- | --- | ---: | --- |
+| `heavy_nucleus_weakrates_clean` | `GHLHWC01` | 2,400 | `<3Q9d` |
+| `heavy_nucleus_weakrates_feature` | `GHLHWF01` | 2,400 | `<3Q9d` |
+| `nc_recoil_nulib_bicubic` | `GHLNBR01` | 1 | `<8s3d` |
+| `static_nucleon_blocking` | `GHLSNB01` | 93 | `<32sQ8d` |
+| `scalar_beta_grey` | `GHLSBG01` | 168 | `<32sQqQ8d` |
+| `scalar_beta_spectral` | `GHLSBS01` | 280 | `<32sQqQ6d` |
+| `scalar_beta_equal_dispersion` | `GHLSBE01` | 48 | `<QqQ8d` |
+| `electron_pair_tabulated` | `GHLEPT01` | 549 | `<8s16s24s24s12d` |
+| `electron_pair_tabulated_dilute` | `GHLEPD01` | 5 | `<8s16s24s24s6d` |
+| `electron_pair_inverse_65a87464` | `GHLEI601` | 2 | `<dQ6d` |
+| `thermal_pair_weakrates` | `GHLTPW01` | 120 | `<2Q6d` |
+| `transported_alpha_nulib` | `GHLTNL01` | 15 | `<4d` |
+| `hr98_material_moments` | `GHLHMM01` | 474 | `<Q10d` |
+| `hr98_fd_collision` | `GHLHFC01` | 576 | `<Q30d` |
+
+Record field order:
+
+- **Heavy nuclei.** One-based pair index, endpoint (0 base, 1 perturbed),
+  moment (0 number, 1 energy), density in g/cm³, temperature in MeV,
+  heavy mass fraction, mean mass number, mean charge number, neutrino
+  degeneracy, GRHayL opacity, matched WeakRates opacity, and independent
+  quadrature opacity. Opacities are in cm⁻¹.
+- **Bicubic recoil.** Provider name, relative mean, 95th percentile and
+  maximum, all in percent.
+- **Static blocking.** Case name, target (0 neutron, 1 proton), density in
+  g/cm³, temperature in MeV, free target fraction, clean ILEAS factor,
+  GRHayL susceptibility factor, ideal quadrature factor, NuRates factor
+  and NuLib factor. An absent NuLib result is encoded as a quiet NaN.
+- **Scalar beta grey.** Case label, weak-magnetism flag, charge-current sign,
+  decay flag, neutrino-to-matter temperature ratio, scalar number and
+  energy values, reference number and energy values, maximum relative
+  difference, then number and energy reference refinement residuals.
+  The equal-dispersion panel begins with a zero-based state index, sign
+  and decay flag. Its remaining fields have the same order.
+- **Scalar beta spectral.** Case label, weak-magnetism flag, sign, decay
+  flag, incident neutrino energy in MeV, two scalar coefficients, two
+  reference coefficients in the same order and the gross-relative error.
+- **Tabulated pairs.** Group, matter case, radiation spectrum and case family,
+  then reference forward and inverse triplets followed by GRHayL forward and
+  inverse triplets. Each triplet is number, νe energy and anti-νe energy.
+  The dilute panel contains the four labels and the two forward triplets.
+  Number rates are in cm⁻³ s⁻¹ and energy rates in MeV cm⁻³ s⁻¹.
+- **Inverse pairs.** Matter temperature in MeV, spectral input (0 default,
+  1 supplied), GRHayL signed net number and total energy, NuRates signed
+  net number and total energy, and quadrature inverse number and total
+  energy. Number rates are in cm⁻³ s⁻¹ and energy rates in MeV cm⁻³ s⁻¹.
+  The companion `electron_pair_inverse_65a87464_reference.bin` uses its
+  original `GHLPEA01` layout.
+- **Thermal pairs.** Process (0 plasmon, 1 bremsstrahlung), moment (0 number,
+  1 energy), temperature in MeV, electron degeneracy, partner fraction,
+  GRHayL opacity, matched WeakRates opacity and absolute relative error.
+  Opacities are in cm⁻¹.
+- **Transported alpha.** Matter temperature in MeV, transported-to-LTE
+  mean-energy ratio, GRHayL material scattering opacity in inverse code
+  length, and matched NuLib ratio of transported to material opacity.
+  The panel uses three temperatures and five energy ratios, with density
+  10¹² g/cm³, electron fraction 0.2, alpha mass fraction 0.1, and zero
+  electron-flavor degeneracy. The source arrays are
+  `cross-code-dilation.csv` and the `transported_alpha_nulib_ratio`
+  series in `cross-code-comparisons.csv`. The reader runs the physical
+  M1 coherent-alpha provider and transported-opacity helper.
+- **HR98 material.** Profile (0 default, 1 features), temperature in MeV,
+  baryon density in fm⁻³, neutron and proton mass fractions, volume
+  factor, GRHayL number and energy, reference number and energy, and
+  relative error. Number rates are in cm⁻³ s⁻¹ and energy rates in
+  MeV cm⁻³ s⁻¹.
+- **HR98 FD collision.** Profile (0 default HDF5, 1 features HDF5,
+  2 default without HDF5), the five material coordinates above, then
+  neutrino temperature ratio and degeneracy and antineutrino temperature
+  ratio and degeneracy. The next two nine-value blocks are GRHayL and
+  reference results, each in number, νe energy, anti-νe energy order and
+  gain, loss, net order within each moment. The final values are the
+  gross-normalized reference, routing and species-swap errors.

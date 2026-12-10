@@ -40,8 +40,13 @@ The [M1 transport fixtures](../radiation/README.md) have a separate replay.
 
 ## Supplemental verification
 
-These independent panels are used in offline scientific comparisons. The
-[provenance](PROVENANCE.md) describes the data and comparison conventions.
+These panels extend the local replays when `NEUTRINO_FIXTURE_DIR` points
+to this directory. Both branches replay the grey alpha means and the
+cold recoil panel when recoil is enabled. The clean branch also replays
+the grey pair panel with HDF5 enabled. Supply `NEUTRINO_LS220_TABLE` to
+the clean runner to include the material scattering and capture panels.
+The [provenance](PROVENANCE.md) describes the input data and comparison
+conventions.
 
 | Fixture | Quantity checked |
 | --- | --- |
@@ -51,8 +56,35 @@ These independent panels are used in offline scientific comparisons. The
 | `material_capture_reference.bin` | Static blocking and shifted and zero-shift capture in matched LS220 states. |
 | `electron_pair_grey_reference.bin` | Grey equilibrium moments, emission and reciprocal terms where supported. |
 
-Run `sha256sum -c --strict SHA256SUMS` from this directory. To use a local
-fixture set, set `NEUTRINO_FIXTURE_DIR` to this directory when running
-GRHayL's `.github/run_nrpyleakage_tests.sh` from a configured build. The runner
-checks the digests of its required files and passes the appropriate panels
-to the compiled readers. Its download path uses an immutable TestData pin.
+### Cross-code comparisons
+
+| Fixture | Quantity checked |
+| --- | --- |
+| `heavy_nucleus_weakrates_clean_comparison.bin`, `heavy_nucleus_weakrates_feature_comparison.bin` | Matched WeakRates replay and independent quadrature for each coherent-scattering implementation. |
+| `nc_recoil_nulib_bicubic_comparison.bin` | Matched NuLib comparison for the bicubic direct-recoil build. |
+| `static_nucleon_blocking_comparison.bin` | Baseline scattering targets and ideal-gas susceptibility, compared with NuLib, NuRates and direct quadrature. |
+| `scalar_beta_grey_comparison.bin`, `scalar_beta_spectral_comparison.bin`, `scalar_beta_equal_dispersion_comparison.bin` | Experimental EOS-scalar response compared with bns_nurates. |
+| `electron_pair_tabulated_comparison.bin`, `electron_pair_tabulated_dilute_comparison.bin` | Current tabulated closure and the dilute stress subset compared with NuRates. |
+| `electron_pair_inverse_65a87464_reference.bin`, `electron_pair_inverse_65a87464_comparison.bin` | Version-specific LS220 inverse-annihilation references and selected replay results. |
+| `thermal_pair_weakrates_comparison.bin` | Standalone and M1 thermal-pair opacities against matched WeakRates at the prescribed matter and partner states. |
+| `transported_alpha_nulib_comparison.bin` | M1 coherent-alpha transport opacity ratios against the matched NuLib reference. |
+| `hr98_material_moments_comparison.bin`, `hr98_fd_collision_comparison.bin` | Experimental HR98 spontaneous moments and two-partner collision rates against bns_nurates. |
+
+The [comparison provenance and binary layouts](PROVENANCE.md#cross-code-comparison-panels)
+identify the source revision or build and the record format for each panel.
+
+Run `sha256sum -c --strict SHA256SUMS` from this directory. From a
+configured GRHayL build, set `NEUTRINO_FIXTURE_DIR` to this directory and
+run `.github/run_nrpyleakage_tests.sh enabled enabled` on the clean
+branch or `.github/run_neutrino_reference_replays.sh enabled enabled`
+on M1. Set `LD_LIBRARY_PATH` as needed for the configured build. These
+commands check required digests and exercise the clean heavy-nucleus
+comparison and, with HDF5, the reciprocal thermal-pair comparison. The
+local M1 path also replays the matched NuLib transported-alpha panel.
+The other comparison binaries document separate models or baseline
+measurements.
+
+The default download paths continue to use their published immutable
+pins. The M1 legacy pin reads its version 2 fixtures and the decay
+reference from `radiation/`. The current local configuration reads
+the version 3 coherent fixtures from `Neutrinos/`.
