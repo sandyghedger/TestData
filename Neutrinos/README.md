@@ -19,6 +19,8 @@ comparison conventions and regeneration inputs.
 | `electron_pair_annihilation_reference.bin` | Forward pair number and energy rates with archived supplied coefficients, also used by M1. |
 | `pair_annihilation_energy_reference.bin` | LS220 irradiation and independent microscopic pair bounds, also used by M1. |
 | `grey_pair_cold_nurates.bin` | Cold irradiation and forward pair number scaling. |
+| `nucleon_decay_moment_reference.bin` | Paired independent and matched NuRates moments for beta decay and inverse decay in both electron flavors. |
+| `nucleon_decay_leakage_unperturbed.bin`, `nucleon_decay_leakage_perturbed.bin` | Roundoff-scale public leakage regression pairs with independently computed opacities, matter sources and luminosities, including threshold and subnormal diffusion cases. |
 
 The WeakRates case map, `heavy_nucleus_weakrates_cases.csv`, maps the
 original campaign labels to canonical pair indices. The v3 files retain
@@ -86,5 +88,9 @@ measurements.
 
 The default download paths continue to use their published immutable
 pins. The M1 legacy pin reads its version 2 fixtures and the decay
-reference from `radiation/`. The current local configuration reads
-the version 3 coherent fixtures from `Neutrinos/`.
+moment reference from `radiation/`. The standalone local runner reads the
+version 3 coherent fixtures and the decay moment reference from
+`Neutrinos/`, and also requires both public decay leakage files with HDF5
+enabled. It checks the independent values at both endpoints and applies
+the standard GRHayL perturbation check to the public leakage outputs.
+The older standalone download pin predates the decay fixtures.

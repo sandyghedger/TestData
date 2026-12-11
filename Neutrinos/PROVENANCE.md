@@ -48,6 +48,51 @@ pre-switch leakage regression changes temperature and reruns the older
 library. The LS220 pair cases change incident occupation amplitude and
 integrate the two spectra again.
 
+### Nucleon beta decay and inverse decay
+
+| File | Magic, layout and case count | Evidence and quantities |
+| --- | --- | --- |
+| `nucleon_decay_moment_reference.bin` | `GHLNDM02`, `4dQ4d`, 900 pairs | A+B. Temperature (MeV), signed reaction gap (MeV), electron chemical potential divided by temperature, neutrino degeneracy, mode, analytical number moment, matched NuRates number moment, analytical energy moment, and matched NuRates energy moment. |
+| `nucleon_decay_leakage_unperturbed.bin`, `nucleon_decay_leakage_perturbed.bin` | `GHLNDL01`, `11d`, 18 rows per file | B. Lepton sign, positive gap magnitude (MeV), electron chemical potential magnitude (MeV), optical depth, temperature (MeV), geometric density, number opacity, energy opacity, signed lepton source, cooling source, and luminosity. All outputs use GRHayL geometric units. |
+
+The moment file is byte-identical to the `radiation/` file at TestData
+revision `ae6164beb1c32ada23338bbf516348356608fef2`. Modes zero, one, and
+two select material emission, neutrino-blocked emission, and inverse
+absorption. The historical calculation separately integrates the finite
+electron-mass phase space and the NuRates crossed beta kernel with matched
+constants and thresholds. Both use the historical leakage Fermi–Dirac
+normalization for inverse absorption. [Historical comparison provenance](https://github.com/GRHayL/TestData/blob/ae6164beb1c32ada23338bbf516348356608fef2/docs/radiation/PROVENANCE.md)
+
+The split leakage files serve the same regression purpose as the paired
+GRHayL flux, reconstruction, and luminosity fixtures. Each perturbed row
+changes only density by approximately $\pm10^{-14}$ relative, with signs
+alternating by case. This keeps the same decay channel and threshold
+classification in both endpoints. Open, exactly at-threshold, and closed
+cases are separate rows. The synthetic EOS supplies equal free-nucleon
+mass fractions of 1/4 and $Y_e=0.5$. The unperturbed geometric density is
+$2^{-15}$. The signed EOS gap is minus the stored sign times the stored
+gap magnitude. The electron chemical potential is the stored sign times
+the stored chemical potential magnitude. Nucleon phase-space blocking,
+the capture energy shift, and other interactions are disabled to isolate
+the decay contribution. Charged-lepton and neutrino occupation factors
+remain active.
+
+Run `python3 Neutrinos/generate_nucleon_decay_leakage.py` from TestData
+with mpmath installed. The generator integrates both directions at 90
+decimal digits, applies the inherited grey Fermi–Dirac normalization and
+diffusion prescription, then rounds the final geometric outputs to
+binary64. The cold cases include inverse opacities below the binary64
+range in cgs and representable in geometric units.
+
+The replay uses the inherited luminosity test's perturbation comparison
+and relative roundoff allowance of $1024\epsilon$ for normal values.
+Both endpoints also have to agree directly with the independently
+generated values. The absolute check for subnormal outputs allows two
+binary64 steps and requires a nonzero result whenever the reference is
+nonzero. The public regression states use scalar quadrature. The archived
+moment panel separately checks the accelerated quadrature against the two
+reference calculations with its own accuracy tolerance.
+
 ### Coherent comparisons
 
 The angular and grey panels are recoverable from `angular_spectral.csv`
